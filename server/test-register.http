@@ -1,0 +1,17 @@
+
+# POST http://localhost:5000/api/auth/login
+# Content-Type: application/json
+
+# {
+#   "account_number": "1234567890123456",
+#   "pin": "1234"
+# }
+
+
+POST http://localhost:5000/api/transactions/deposit
+Content-Type: application/json
+
+{
+  "account_number": "1234567890123456",
+  "amount": 100
+}
