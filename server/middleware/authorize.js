@@ -68,4 +68,24 @@ function authorizeActiveAccount(req, res, next) {
 
   next()
 }
+/**
+ * Authorize that the customer has verified KYC documents uploaded.
+ */
+function authorizeKyc(req, res, next) {
+  const customer = req.customer || req.user
+  if (!customer || !customer.aadhaar_card || !customer.pan_card) {
+    return res.status(403).json({
+      message: 'KYC documents (Aadhaar card and PAN card) are required to perform this action.',
+      code: 'KYC_INCOMPLETE'
+    })
+  }
 
+  next()
+}
+
+module.exports = {
+  authorizeRoles,
+  authorizeAccountOwner,
+  authorizeActiveAccount,
+  authorizeKyc
+}
