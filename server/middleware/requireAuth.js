@@ -49,10 +49,10 @@ async function requireAuth(req, res, next) {
       { $set: { last_active: new Date() } }
     )
 
-    // Attach authenticated Mongoose documents to request object
-    // req.customer = customer
-    // req.user = customer
-    // req.account = account
+    Attach authenticated Mongoose documents to request object
+    req.customer = customer
+    req.user = customer
+    req.account = account
 
     return next()
   } catch (error) {
