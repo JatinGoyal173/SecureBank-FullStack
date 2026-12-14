@@ -1,23 +1,23 @@
 const mongoose = require('mongoose')
 
-const transactionSchema = new mongoose.Schema(
-  {
-    account_id: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Account',
-      required: [true, 'Account ID is required.'],
-      index: true
-    },
-    transaction_type: {
-      type: String,
-      enum: ['DEPOSIT', 'WITHDRAWAL', 'TRANSFER'],
-      required: [true, 'Transaction type is required.']
-    },
-    amount: {
-      type: Number,
-      required: [true, 'Amount is required.'],
-      min: [0.01, 'Amount must be greater than zero.']
-    },
+// const transactionSchema = new mongoose.Schema(
+//   {
+//     account_id: {
+//       type: mongoose.Schema.Types.ObjectId,
+//       ref: 'Account',
+//       required: [true, 'Account ID is required.'],
+//       index: true
+//     },
+//     transaction_type: {
+//       type: String,
+//       enum: ['DEPOSIT', 'WITHDRAWAL', 'TRANSFER'],
+//       required: [true, 'Transaction type is required.']
+//     },
+//     amount: {
+//       type: Number,
+//       required: [true, 'Amount is required.'],
+//       min: [0.01, 'Amount must be greater than zero.']
+//     },
     description: {
       type: String,
       required: [true, 'Description is required.'],
