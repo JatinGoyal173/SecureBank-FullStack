@@ -1,8 +1,8 @@
-// const express = require('express')
-// const rateLimit = require('express-rate-limit')
-// const { Customer, Account, CustomerSession } = require('../models')
-// const requireAuth = require('../middleware/requireAuth')
-// const { parseUserAgent, getClientIp } = require('../utils/sessionUtils')
+const express = require('express')
+const rateLimit = require('express-rate-limit')
+const { Customer, Account, CustomerSession } = require('../models')
+const requireAuth = require('../middleware/requireAuth')
+const { parseUserAgent, getClientIp } = require('../utils/sessionUtils')
 
 const router = express.Router()
 
