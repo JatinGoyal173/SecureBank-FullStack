@@ -4,15 +4,15 @@
  * Authorize users based on their assigned role in the Mongoose Customer model.
  * E.g., authorizeRoles('ADMIN'), authorizeRoles('CUSTOMER', 'ADMIN')
  */
-// function authorizeRoles(...allowedRoles) {
-//   return (req, res, next) => {
-//     const user = req.user || req.customer
-//     if (!user) {
-//       return res.status(401).json({
-//         message: 'Authentication required before checking permissions.',
-//         code: 'UNAUTHENTICATED'
-//       })
-//     }
+function authorizeRoles(...allowedRoles) {
+  return (req, res, next) => {
+    const user = req.user || req.customer
+    if (!user) {
+      return res.status(401).json({
+        message: 'Authentication required before checking permissions.',
+        code: 'UNAUTHENTICATED'
+      })
+    }
 
     const userRole = user.role || 'CUSTOMER'
     if (!allowedRoles.includes(userRole)) {
