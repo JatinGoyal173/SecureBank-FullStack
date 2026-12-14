@@ -1,17 +1,17 @@
 const mongoose = require('mongoose')
 
-// const customerSessionSchema = new mongoose.Schema(
-//   {
-//     session_id: {
-//       type: String,
-//       required: true,
-//       index: true
-//     },
-//     customer_id: {
-//       type: mongoose.Schema.Types.ObjectId,
-//       ref: 'Customer',
-//       required: true,
-//       index: true
+const customerSessionSchema = new mongoose.Schema(
+  {
+    session_id: {
+      type: String,
+      required: true,
+      index: true
+    },
+    customer_id: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Customer',
+      required: true,
+      index: true
     },
     ip_address: {
       type: String,
