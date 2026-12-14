@@ -38,4 +38,16 @@ router.patch('/freeze', requireAuth, authorizeActiveAccount, async (req, res) =>
     return res.json({ message: frozen ? 'Card frozen.' : 'Card unfrozen.', card: await buildCardState(db, req.session.accountId) })
   } catch (error) { console.error('Card freeze error:', error.message); return res.status(500).json({ message: 'Unable to update card status. Please try again.' }) }
 })
+router.put('/limit', requireAuth, authorizeActiveAccount, async (req, res) => {
+  const { daily_limit } = req.body
+  const removing = daily_limit === null
+  if (!removing && !isValidLimit(daily_limit)) return res.status(400).json({ message: `Enter a daily limit between 0.01 and ${MAX_DAILY_LIMIT}, with up to 2 decimal places.` })
+  try {
+    const db = await getDb()
+    const result = await db.collection('accounts').updateOne({ _id: asObjectId(req.session.accountId) }, { $set: { card_daily_limit: removing ? null : money(daily_limit) } })
+    if (!result.matchedCount) return res.status(404).json({ message: 'Account not found.' })
+    return res.json({ message: removing ? 'Spending limit removed.' : 'Spending limit updated.', card: await buildCardState(db, req.session.accountId) })
+  } catch (error) { console.error('Card limit error:', error.message); return res.status(500).json({ message: 'Unable to update spending limit. Please try again.' }) }
+})
+module.exports = router
 
