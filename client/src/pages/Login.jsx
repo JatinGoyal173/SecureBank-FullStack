@@ -1,24 +1,24 @@
 import { useState } from 'react'
 import { ShieldAlert, ShieldCheck, Check } from 'lucide-react'
 
-function Login({ onSwitch, onLoginSuccess, onHome, noticeMessage }) {
-  const [accountNumber, setAccountNumber] = useState('')
-  const [pin, setPin] = useState('')
-  const [message, setMessage] = useState('')
-  const [dismissedNotice, setDismissedNotice] = useState('')
-  const [loading, setLoading] = useState(false)
+// function Login({ onSwitch, onLoginSuccess, onHome, noticeMessage }) {
+//   const [accountNumber, setAccountNumber] = useState('')
+//   const [pin, setPin] = useState('')
+//   const [message, setMessage] = useState('')
+//   const [dismissedNotice, setDismissedNotice] = useState('')
+//   const [loading, setLoading] = useState(false)
 
-  const displayedMessage =
-    message || (noticeMessage && noticeMessage !== dismissedNotice ? noticeMessage : '')
+//   const displayedMessage =
+//     message || (noticeMessage && noticeMessage !== dismissedNotice ? noticeMessage : '')
 
-  const handleLogin = async (e) => {
-    e.preventDefault()
-    setMessage('')
-    if (noticeMessage) setDismissedNotice(noticeMessage)
-    if (!/^\d{16}$/.test(accountNumber)) {
-      setMessage('Please enter a valid 16-digit account number.')
-      return
-    }
+//   const handleLogin = async (e) => {
+//     e.preventDefault()
+//     setMessage('')
+//     if (noticeMessage) setDismissedNotice(noticeMessage)
+//     if (!/^\d{16}$/.test(accountNumber)) {
+//       setMessage('Please enter a valid 16-digit account number.')
+//       return
+//     }
     if (!/^\d{4}$/.test(pin)) {
       setMessage('Please enter a valid 4-digit PIN.')
       return
