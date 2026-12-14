@@ -61,11 +61,11 @@ const customerSchema = new mongoose.Schema(
   }
 )
 
-// Instance method to compare PIN with bcrypt hash
-// customerSchema.methods.comparePin = async function (candidatePin) {
-//   if (!candidatePin || !this.pin_hash) return false
-//   return bcrypt.compare(String(candidatePin), this.pin_hash)
-// }
+Instance method to compare PIN with bcrypt hash
+customerSchema.methods.comparePin = async function (candidatePin) {
+  if (!candidatePin || !this.pin_hash) return false
+  return bcrypt.compare(String(candidatePin), this.pin_hash)
+}
 
 // Transform document to safe object omitting sensitive fields
 customerSchema.methods.toSafeObject = function () {
