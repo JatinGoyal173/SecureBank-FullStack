@@ -178,6 +178,11 @@ router.get('/kyc', requireAuth, async (req, res) => {
     return res.status(500).json({ message: 'Unable to retrieve KYC document details.' })
   }
 })
+ catch (error) {
+    console.error('KYC fetch error:', error.message)
+    return res.status(500).json({ message: 'Unable to retrieve KYC document details.' })
+  }
+})
 
 /**
  * @route   GET /api/customers/admin/all
