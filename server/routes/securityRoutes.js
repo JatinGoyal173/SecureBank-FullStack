@@ -203,24 +203,3 @@ router.get('/sessions', requireAuth, async (req, res) => {
   }
 })
 
-router.post('/sessions/terminate-others', requireAuth, async (req, res) => {
-  try {
-    const now = new Date()
-    const currentSessionId = req.sessionID
-
-    await CustomerSession.updateMany(
-      { customer_id: req.customer._id, session_id: { $ne: currentSessionId }, is_active: true },
-      { $set: { is_active: false, revoked_at: now, revoked_reason: 'TERMINATED_BY_USER' } }
-    )
-
-    req.customer.active_session_id = currentSessionId
-    await req.customer.save()
-
-    return res.json({ message: 'All other sessions have been terminated. Your current session remains secure.' })
-  } catch (error) {
-    console.error('Terminate other sessions error:', error.message)
-    return res.status(500).json({ message: 'Unable to terminate other sessions.' })
-  }
-})
-
-module.exports = router
