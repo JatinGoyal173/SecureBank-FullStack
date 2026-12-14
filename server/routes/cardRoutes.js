@@ -5,20 +5,20 @@ const { authorizeActiveAccount } = require('../middleware/authorize')
 const { getSpentToday } = require('../utils/cardUtils')
 const { asObjectId, money } = require('../utils/mongoUtils')
 
-// const router = express.Router()
-// const MAX_DAILY_LIMIT = 10000000
-// function isValidLimit(value) {
-//   if (value === '' || value === null || value === undefined || typeof value === 'boolean') return false
-//   const num = Number(value)
-//   return Number.isFinite(num) && num > 0 && num <= MAX_DAILY_LIMIT && /^\d+(\.\d{1,2})?$/.test(String(value))
-// }
-// async function buildCardState(db, accountId) {
-//   const account = await db.collection('accounts').findOne({ _id: asObjectId(accountId) })
-//   if (!account) return null
-//   const limit = account.card_daily_limit == null ? null : Number(account.card_daily_limit)
-//   const spentToday = await getSpentToday(db, account._id)
-//   return { card_status: account.card_status || 'ACTIVE', daily_limit: limit, spent_today: money(spentToday), remaining_today: limit === null ? null : money(Math.max(0, limit - spentToday)) }
-// }
+const router = express.Router()
+const MAX_DAILY_LIMIT = 10000000
+function isValidLimit(value) {
+  if (value === '' || value === null || value === undefined || typeof value === 'boolean') return false
+  const num = Number(value)
+  return Number.isFinite(num) && num > 0 && num <= MAX_DAILY_LIMIT && /^\d+(\.\d{1,2})?$/.test(String(value))
+}
+async function buildCardState(db, accountId) {
+  const account = await db.collection('accounts').findOne({ _id: asObjectId(accountId) })
+  if (!account) return null
+  const limit = account.card_daily_limit == null ? null : Number(account.card_daily_limit)
+  const spentToday = await getSpentToday(db, account._id)
+  return { card_status: account.card_status || 'ACTIVE', daily_limit: limit, spent_today: money(spentToday), remaining_today: limit === null ? null : money(Math.max(0, limit - spentToday)) }
+}
 
 router.get('/', requireAuth, async (req, res) => {
   try {
