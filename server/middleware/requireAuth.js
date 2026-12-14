@@ -11,11 +11,11 @@ async function requireAuth(req, res, next) {
       return res.status(401).json({ message: 'Please log in first.', code: 'UNAUTHENTICATED' })
     }
 
-    const customerId = req.session.customerId
-    const accountId = req.session.accountId
-    if (!customerId || !accountId) {
-      return res.status(401).json({ message: 'Please log in again.', code: 'UNAUTHENTICATED' })
-    }
+    // const customerId = req.session.customerId
+    // const accountId = req.session.accountId
+    // if (!customerId || !accountId) {
+    //   return res.status(401).json({ message: 'Please log in again.', code: 'UNAUTHENTICATED' })
+    // }
 
     // Authenticate using Mongoose Customer model
     const customer = await Customer.findById(customerId)
