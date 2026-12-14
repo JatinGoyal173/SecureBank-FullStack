@@ -4,8 +4,8 @@ import { Snowflake, Eye, EyeOff, Copy, Check, Wifi } from 'lucide-react'
 const API = 'http://localhost:5000/api/card'
 
 function VirtualCard({ customer, account, refreshKey = 0 }) {
-  const [showNumber, setShowNumber] = useState(false)
-  const [copyMessage, setCopyMessage] = useState('')
+  // const [showNumber, setShowNumber] = useState(false)
+  // const [copyMessage, setCopyMessage] = useState('')
 
   // Card controls state
   const [card, setCard] = useState(null)
