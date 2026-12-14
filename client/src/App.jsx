@@ -58,19 +58,19 @@ function LandingPage({ onLogin, onRegister }) {
   )
 }
 
-function App() {
-  const [currentPage, setCurrentPage] = useState('home')
-  const [loggedInUser, setLoggedInUser] = useState(null)
-  const [logoutNotice, setLogoutNotice] = useState('')
-  const [isRestoringSession, setIsRestoringSession] = useState(true)
-  const pendingFeaturesScrollRef = useRef(false)
+// function App() {
+//   const [currentPage, setCurrentPage] = useState('home')
+//   const [loggedInUser, setLoggedInUser] = useState(null)
+//   const [logoutNotice, setLogoutNotice] = useState('')
+//   const [isRestoringSession, setIsRestoringSession] = useState(true)
+//   const pendingFeaturesScrollRef = useRef(false)
 
-  useEffect(() => {
-    if (currentPage === 'home' && pendingFeaturesScrollRef.current) {
-      pendingFeaturesScrollRef.current = false
-      document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })
-    }
-  }, [currentPage])
+//   useEffect(() => {
+//     if (currentPage === 'home' && pendingFeaturesScrollRef.current) {
+//       pendingFeaturesScrollRef.current = false
+//       document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })
+//     }
+//   }, [currentPage])
 
   // Automatically restore active session from cookie if tab/browser was closed
   useEffect(() => {
