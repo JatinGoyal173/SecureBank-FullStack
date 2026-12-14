@@ -29,16 +29,16 @@ function authorizeRoles(...allowedRoles) {
 /**
  * Authorize that the active bank account belongs to the authenticated customer document.
  */
-// function authorizeAccountOwner(req, res, next) {
-//   const customer = req.customer || req.user
-//   const account = req.account
+function authorizeAccountOwner(req, res, next) {
+  const customer = req.customer || req.user
+  const account = req.account
 
-//   if (!customer || !account) {
-//     return res.status(401).json({
-//       message: 'Authentication required.',
-//       code: 'UNAUTHENTICATED'
-//     })
-//   }
+  if (!customer || !account) {
+    return res.status(401).json({
+      message: 'Authentication required.',
+      code: 'UNAUTHENTICATED'
+    })
+  }
 
   if (String(account.customer_id) !== String(customer._id)) {
     return res.status(403).json({
