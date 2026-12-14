@@ -1,5 +1,5 @@
-// import { useState } from 'react'
-// import { ArrowDownToLine, ArrowRight, ShieldCheck } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowDownToLine, ArrowRight, ShieldCheck } from 'lucide-react'
 
 const PRESET_AMOUNTS = [500, 1000, 2500, 5000]
 
